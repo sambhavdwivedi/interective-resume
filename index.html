@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sambhav Dwivedi - Full Stack Developer</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Share Tech Mono', 'Inter', sans-serif;
+            background: linear-gradient(120deg, #0f172a 0%, #09354d 100%);
+            color: #f0fbff;
+            min-height: 100vh;
+        }
+        .neon-text {
+            text-shadow:
+                0 0 5px #38bdf8,
+                0 0 10px #38bdf8,
+                0 0 20px #38bdf8,
+                0 0 40px #38bdf8;
+        }
+        .neon-border {
+            border: 2px solid #38bdf8;
+            box-shadow: 0 0 20px #38bdf8;
+        }
+        .neon-card {
+            background: rgba(24,31,65,0.95);
+            border: 1px solid #38bdf8;
+            box-shadow: 0 0 30px #38bdf8;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 400px;
+            max-height: 50vh;
+        }
+        @media (max-width: 768px) {
+            .chart-container {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-900 to-sky-900 text-slate-200">
+
+    <nav class="bg-slate-900/90 neon-border backdrop-blur-lg fixed top-0 left-0 right-0 z-50 shadow-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center">
+                    <span class="font-bold neon-text text-2xl text-sky-400 tracking-wide">Sambhav Dwivedi</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#home" class="text-sky-300 hover:text-sky-400 px-3 py-2 rounded">Home</a>
+                        <a href="#skills" class="text-sky-300 hover:text-sky-400 px-3 py-2 rounded">Skills</a>
+                        <a href="#projects" class="text-sky-300 hover:text-sky-400 px-3 py-2 rounded">Projects</a>
+                        <a href="#education" class="text-sky-300 hover:text-sky-400 px-3 py-2 rounded">Education</a>
+                        <a href="#contact" class="text-sky-300 hover:text-sky-400 px-3 py-2 rounded">Contact</a>
+                        <a href="#hobbies" class="text-sky-300 hover:text-sky-400 px-3 py-2 rounded">Hobbies</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="min-h-screen flex items-center pt-16">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                <h1 class="neon-text text-5xl md:text-7xl font-bold tracking-tight mb-2">Sambhav Dwivedi</h1>
+                <div class="mt-8">
+                    <p class="max-w-3xl mx-auto text-base text-sky-200">
+                        Driven, detail-focused full-stack developer with expertise in Java, JavaScript, Python, and the MERN stack. Passionate about building futuristic, accessible solutions and collaborating in high-impact teams.
+                    </p>
+                </div>
+                <div class="mt-10 flex justify-center items-center space-x-6">
+                    <a href="https://www.linkedin.com/in/sambhav-dwivedi/" target="_blank" class="text-sky-400 hover:text-sky-300 transition duration-300">
+                        <!-- LinkedIn SVG -->
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"/></svg>
+                    </a>
+                    <a href="https://github.com/sambhavdwivedi" target="_blank" class="text-sky-400 hover:text-sky-300 transition duration-300">
+                        <!-- GitHub SVG -->
+                        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.49.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.378.203 2.398.1 2.65.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.578.688.48A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd"/></svg>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section id="skills" class="py-20 md:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h2 class="neon-text text-3xl font-bold tracking-tight sm:text-4xl">Technical Skills</h2>
+                    <p class="mt-4 text-lg leading-8 text-sky-200">A visual overview of my technical abilities and expertise.</p>
+                </div>
+                <div class="mt-16">
+                    <div class="chart-container">
+                        <canvas id="skillsChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+<section id="projects" class="py-20 md:py-28 bg-gradient-to-r from-sky-800 via-slate-900 to-sky-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center">
+            <h2 class="neon-text text-3xl font-bold tracking-tight sm:text-4xl">Projects</h2>
+            <p class="mt-4 text-lg leading-8 text-sky-200">Showcasing my key work.</p>
+        </div>
+        <div class="mt-16 grid gap-8 justify-center">
+            <div class="neon-card rounded-xl overflow-hidden transition-shadow duration-300 max-w-2xl mx-auto">
+                <div class="p-8">
+                    <h3 class="text-2xl font-semibold neon-text">Smart Parking System</h3>
+                    <p class="mt-2 text-base text-sky-300">
+                        Streamlined parking management platform for urban areas.<br>
+                        Real-time space updates, easy booking UI, and analytics dashboard.<br>
+                        Built for reliability, scalability, and user convenience.
+                    </p>
+                    <div class="mt-4 flex flex-wrap gap-2">
+                        <span class="bg-black text-sky-400 text-xs font-medium px-2.5 py-0.5 rounded-full">Python</span>
+                        <span class="bg-black text-sky-400 text-xs font-medium px-2.5 py-0.5 rounded-full">Express</span>
+                        <span class="bg-black text-sky-400 text-xs font-medium px-2.5 py-0.5 rounded-full">Node.js</span>
+                    </div>
+                    <div class="mt-6 flex items-center gap-4">
+                        <a href="#" class="text-sky-300 font-semibold hover:text-sky-400">View Source Code →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+        <section id="education" class="py-20 md:py-28">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h2 class="neon-text text-3xl font-bold tracking-tight sm:text-4xl">Education & Certifications</h2>
+                    <p class="mt-4 text-lg leading-8 text-sky-200">My academic background and professional credentials.</p>
+                </div>
+                <div class="mt-16 grid gap-16 lg:grid-cols-2">
+                    <div>
+                        <h3 class="text-2xl font-semibold text-slate-200 mb-8 neon-text">Education</h3>
+                        <div class="relative border-l-2 border-sky-400">
+                            <div class="mb-8 ml-6">
+                                <span class="absolute flex items-center justify-center w-6 h-6 bg-sky-200 rounded-full -left-3 ring-8 ring-white"></span>
+                                <h4 class="flex items-center mb-1 text-lg font-semibold neon-text">B.Tech (CSE)</h4>
+                                <p class="block mb-2 text-sm font-normal leading-none text-sky-200">Nov 2022 - May 2026</p>
+                                <p class="text-base font-normal text-sky-200">Gyan Ganga College Of Technology</p>
+                            </div>
+                            <div class="mb-8 ml-6">
+                                <span class="absolute flex items-center justify-center w-6 h-6 bg-sky-200 rounded-full -left-3 ring-8 ring-white"></span>
+                                <h4 class="flex items-center mb-1 text-lg font-semibold neon-text">12th Grade</h4>
+                                <p class="block mb-2 text-sm font-normal leading-none text-sky-200">2021 - 2022</p>
+                                <p class="text-base font-normal text-sky-200">Nalanda Public School</p>
+                            </div>
+                             <div class="ml-6">
+                                <span class="absolute flex items-center justify-center w-6 h-6 bg-sky-200 rounded-full -left-3 ring-8 ring-white"></span>
+                                <h4 class="flex items-center mb-1 text-lg font-semibold neon-text">10th Grade</h4>
+                                <p class="block mb-2 text-sm font-normal leading-none text-sky-200">2019 - 2020</p>
+                                <p class="text-base font-normal text-sky-200">Nalanda Public School</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div>
+                        <h3 class="text-2xl font-semibold text-slate-200 mb-8 neon-text">Certifications</h3>
+                        <div class="space-y-4">
+                            <div class="p-4 bg-slate-900 rounded-lg border border-sky-400">
+                                <p class="font-semibold text-sky-300">Cybersecurity Basics</p>
+                                <p class="text-sm text-sky-200">Palo Alto Networks</p>
+                            </div>
+                             <div class="p-4 bg-slate-900 rounded-lg border border-sky-400">
+                                <p class="font-semibold text-sky-300">Developer Essentials</p>
+                                <p class="text-sm text-sky-200">Google Developers</p>
+                            </div>
+                             <div class="p-4 bg-slate-900 rounded-lg border border-sky-400">
+                                <p class="font-semibold text-sky-300">RPA Foundation</p>
+                                <p class="text-sm text-sky-200">Blue Prism</p>
+                            </div>
+                             <div class="p-4 bg-slate-900 rounded-lg border border-sky-400">
+                                <p class="font-semibold text-sky-300">Networking Fundamentals</p>
+                                <p class="text-sm text-sky-200">Juniper Networks</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="hobbies" class="py-20 md:py-28 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center">
+                    <h2 class="neon-text text-3xl font-bold tracking-tight sm:text-4xl">Hobbies</h2>
+                    <p class="mt-4 text-lg leading-8 text-sky-400">Activities I enjoy in my free time.</p>
+                </div>
+                <div class="mt-16 flex flex-wrap justify-center gap-4 text-slate-700">
+                    <span class="bg-white border border-sky-400 px-6 py-3 rounded-full shadow-md">Film and series appreciation</span>
+                    <span class="bg-white border border-sky-400 px-6 py-3 rounded-full shadow-md">Cricket</span>
+                    <span class="bg-white border border-sky-400 px-6 py-3 rounded-full shadow-md">Gaming</span>
+                    <span class="bg-white border border-sky-400 px-6 py-3 rounded-full shadow-md">Teamwork</span>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer id="contact" class="bg-slate-800 text-white">
+        <div class="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-2xl font-bold neon-text">Get In Touch</h2>
+            <p class="mt-4 text-sky-300">Feel free to reach out for collaborations or just a friendly chat.</p>
+            <div class="mt-6">
+                <a href="mailto:sambhavdwivedi48@gmail.com" class="text-lg font-medium text-sky-400 hover:text-sky-300">sambhavdwivedi48@gmail.com</a>
+                <p class="mt-2 text-sky-400">Jabalpur, Madhya Pradesh</p>
+                <p class="mt-1 text-sky-400">6265504583</p>
+            </div>
+             <div class="mt-8 flex justify-center space-x-6">
+                 <a href="https://www.linkedin.com/in/sambhav-dwivedi-38673528a/" target="_blank" class="text-sky-400 hover:text-white">
+                    <span class="sr-only">LinkedIn</span>
+                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" clip-rule="evenodd"/></svg>
+                 </a>
+                 <a href="https://github.com/sambhavdwivedi" target="_blank" class="text-sky-400 hover:text-white">
+                     <span class="sr-only">GitHub</span>
+                     <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path fill-rule="evenodd" d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.168 6.839 9.49.5.092.682-.217.682-.482 0-.237-.009-.868-.014-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.031-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.378.203 2.398.1 2.65.64.7 1.03 1.595 1.03 2.688 0 3.848-2.338 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.578.688.48A10.001 10.001 0 0022 12c0-5.523-4.477-10-10-10z" clip-rule="evenodd"/></svg>
+                 </a>
+             </div>
+            <p class="mt-8 text-xs text-sky-300">&copy; 2025 Sambhav Dwivedi. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const ctx = document.getElementById('skillsChart').getContext('2d');
+            const skillsChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Java', 'JavaScript', 'HTML', 'CSS', 'React', 'Node.js', 'Express', 'MongoDB', 'Python', 'Data Structures'],
+                    datasets: [{
+                        label: 'Proficiency Level',
+                        data: [80, 75, 85, 75, 75, 75, 70, 70, 75, 75],
+                        backgroundColor: 'rgba(54, 245, 255, 0.85)',
+                        borderColor: 'rgba(0, 255, 204, 1)',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    maintainAspectRatio: false,
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.x !== null) {
+                                        label += context.parsed.x + '%';
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                callback: function(value) {
+                                    return value + "%"
+                                },
+                                color: "#38bdf8"
+                            },
+                            grid: { color: "#222d3b" }
+                        },
+                        y: {
+                            grid: { display: false },
+                            ticks: { color: "#38bdf8" }
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
